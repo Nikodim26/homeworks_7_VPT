@@ -1,0 +1,38 @@
+[
+{
+    "model": "materials.course",
+    "pk": 1,
+    "fields": {
+        "name": "Python с нуля",
+        "image": "",
+        "description": "Базовый курс по языку Python: синтаксис, типы данных, функции и первые проекты."
+    }
+},
+{
+    "model": "materials.course",
+    "pk": 2,
+    "fields": {
+        "name": "Django для начинающих",
+        "image": "",
+        "description": "Учимся создавать веб-приложения на Django: модели, представления, шаблоны и админка."
+    }
+},
+{
+    "model": "materials.course",
+    "pk": 3,
+    "fields": {
+        "name": "REST API на Django REST Framework",
+        "image": "",
+        "description": "Проектирование и разработка REST API: сериализаторы, вьюсеты, роутеры и аутентификация."
+    }
+},
+{
+    "model": "materials.course",
+    "pk": 4,
+    "fields": {
+        "name": "Продвинутый Django и оптимизация API",
+        "image": "",
+        "description": "Кэширование, асинхронность, оптимизация запросов, тестирование и деплой Django‑приложений."
+    }
+}
+]

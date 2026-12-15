@@ -1,0 +1,146 @@
+[
+{
+    "model": "users.payment",
+    "pk": 1,
+    "fields": {
+        "user": 1,
+        "payment_date": "2025-11-10T10:00:00Z",
+        "paid_course": 1,
+        "paid_lesson": 1,
+        "amount": "1200.00",
+        "payment_method": "перевод на счет"
+    }
+},
+{
+    "model": "users.payment",
+    "pk": 2,
+    "fields": {
+        "user": 1,
+        "payment_date": "2025-11-15T14:30:00Z",
+        "paid_course": 1,
+        "paid_lesson": 2,
+        "amount": "1500.00",
+        "payment_method": "наличные"
+    }
+},
+{
+    "model": "users.payment",
+    "pk": 3,
+    "fields": {
+        "user": 1,
+        "payment_date": "2025-11-20T09:00:00Z",
+        "paid_course": 1,
+        "paid_lesson": 3,
+        "amount": "1400.00",
+        "payment_method": "перевод на счет"
+    }
+},
+{
+    "model": "users.payment",
+    "pk": 4,
+    "fields": {
+        "user": 2,
+        "payment_date": "2025-11-12T11:15:00Z",
+        "paid_course": 2,
+        "paid_lesson": 4,
+        "amount": "1199.99",
+        "payment_method": "наличные"
+    }
+},
+{
+    "model": "users.payment",
+    "pk": 5,
+    "fields": {
+        "user": 2,
+        "payment_date": "2025-11-18T16:45:00Z",
+        "paid_course": 2,
+        "paid_lesson": 5,
+        "amount": "1500.00",
+        "payment_method": "перевод на счет"
+    }
+},
+{
+    "model": "users.payment",
+    "pk": 6,
+    "fields": {
+        "user": 2,
+        "payment_date": "2025-11-22T13:20:00Z",
+        "paid_course": 2,
+        "paid_lesson": 6,
+        "amount": "1600.00",
+        "payment_method": "наличные"
+    }
+},
+{
+    "model": "users.payment",
+    "pk": 7,
+    "fields": {
+        "user": 3,
+        "payment_date": "2025-11-13T08:30:00Z",
+        "paid_course": 3,
+        "paid_lesson": 7,
+        "amount": "1700.00",
+        "payment_method": "наличные"
+    }
+},
+{
+    "model": "users.payment",
+    "pk": 8,
+    "fields": {
+        "user": 3,
+        "payment_date": "2025-11-19T12:00:00Z",
+        "paid_course": 3,
+        "paid_lesson": 8,
+        "amount": "1800.00",
+        "payment_method": "перевод на счет"
+    }
+},
+{
+    "model": "users.payment",
+    "pk": 9,
+    "fields": {
+        "user": 3,
+        "payment_date": "2025-11-24T17:10:00Z",
+        "paid_course": 3,
+        "paid_lesson": 9,
+        "amount": "1800.00",
+        "payment_method": "наличные"
+    }
+},
+{
+    "model": "users.payment",
+    "pk": 10,
+    "fields": {
+        "user": 4,
+        "payment_date": "2025-11-11T09:40:00Z",
+        "paid_course": 4,
+        "paid_lesson": 10,
+        "amount": "1500.00",
+        "payment_method": "перевод на счет"
+    }
+},
+{
+    "model": "users.payment",
+    "pk": 11,
+    "fields": {
+        "user": 4,
+        "payment_date": "2025-11-17T15:25:00Z",
+        "paid_course": 4,
+        "paid_lesson": 11,
+        "amount": "1700.00",
+        "payment_method": "наличные"
+    }
+},
+{
+    "model": "users.payment",
+    "pk": 12,
+    "fields": {
+        "user": 4,
+        "payment_date": "2025-11-25T10:50:00Z",
+        "paid_course": 4,
+        "paid_lesson": 12,
+        "amount": "1800.00",
+        "payment_method": "перевод на счет"
+    }
+}
+]

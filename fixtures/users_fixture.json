@@ -1,0 +1,82 @@
+[
+{
+    "model": "users.user",
+    "pk": 1,
+    "fields": {
+        "password": "pbkdf2_sha256$1500000$IZISOEAiTNcKJBb1ENFgs1$w6hZklr95P7TwycOkjojdbeFfl3QFICxT6Jka1Xf750=",
+        "last_login": "2026-12-02T16:40:36.702Z",
+        "is_superuser": true,
+        "first_name": "",
+        "last_name": "",
+        "is_staff": true,
+        "is_active": true,
+        "date_joined": "2026-11-21T12:38:42.868Z",
+        "email": "lr1975@yandex.ru",
+        "avatar": "users/image/рф_загран.jpg",
+        "phone_number": "+79118355919",
+        "country": "Россия",
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "users.user",
+    "pk": 2,
+    "fields": {
+        "password": "pbkdf2_sha256$1500000$yfopNUIuLtq9jXpg8DpxZX$PxRCzROMQHZh0cHxLjuf88p0PXecen8jA6vFJwnfmK4=",
+        "last_login": "2026-11-13T16:38:55.737Z",
+        "is_superuser": false,
+        "first_name": "",
+        "last_name": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-11-13T15:30:49.772Z",
+        "email": "Trus@yandex.ru",
+        "avatar": "users/image/трус.png",
+        "phone_number": "+79118355910",
+        "country": "Россия",
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "users.user",
+    "pk": 3,
+    "fields": {
+        "password": "pbkdf2_sha256$1500000$dzMfRbCoJ12yB75kPuWoJw$4cZ2kzKiCInfq3WqYwcAH5BytuyCRntkTgDgLCl97YM=",
+        "last_login": "2026-11-14T16:08:53.909Z",
+        "is_superuser": false,
+        "first_name": "",
+        "last_name": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-11-13T15:32:31.779Z",
+        "email": "Balbes@mail.ru",
+        "avatar": "users/image/балбес.png",
+        "phone_number": "+79118355920",
+        "country": "Россия",
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "users.user",
+    "pk": 4,
+    "fields": {
+        "password": "pbkdf2_sha256$1500000$BAqgPWPyGqrEVcVxEg7Nw3$WQtiQjVAvxgzYnmmLayXWvgu/xn2P+Mkba28fOgVJDE=",
+        "last_login": "2026-11-21T16:54:31Z",
+        "is_superuser": false,
+        "first_name": "",
+        "last_name": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-11-13T15:34:16Z",
+        "email": "Byvaliy@gmail.com",
+        "avatar": "users/image/бывалый.png",
+        "phone_number": "+79118355930",
+        "country": "Россия",
+        "groups": [],
+        "user_permissions": []
+    }
+}
+]
