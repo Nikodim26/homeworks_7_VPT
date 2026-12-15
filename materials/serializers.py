@@ -1,11 +1,26 @@
+from django.db.models import Q
 from rest_framework import serializers
-from materials.models import Course, Lesson
+from materials.models import Lesson, Course
+from users.models import Payment
 
 
 class LessonSerializer(serializers.ModelSerializer):
+    video_link = serializers.SerializerMethodField()
+
     class Meta:
         model = Lesson
         fields = "__all__"
+
+    def get_video_link(self, obj):
+        request = self.context.get("request")
+        user = getattr(request, "user", None)
+        if not user or not user.is_authenticated:
+            return None
+        if user.is_superuser or Payment.objects.filter(
+            Q(user=user) & (Q(paid_lesson=obj) | Q(paid_course=obj.course))
+        ).exists():
+            return obj.video_link
+        return None
 
 
 class CourseSerializer(serializers.ModelSerializer):
@@ -15,7 +30,6 @@ class CourseSerializer(serializers.ModelSerializer):
     class Meta:
         model = Course
         fields = "__all__"
-        read_only_fields = ['owner']
 
     def get_lessons_count(self, obj):
         return obj.lessons.count()
