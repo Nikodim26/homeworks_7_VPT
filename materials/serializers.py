@@ -1,11 +1,13 @@
 from django.db.models import Q
 from rest_framework import serializers
 from materials.models import Lesson, Course
+from materials.validators import validate_no_external_links
 from users.models import Payment
 
 
 class LessonSerializer(serializers.ModelSerializer):
     video_link = serializers.SerializerMethodField()
+    # description = serializers.CharField(validators=[validate_no_external_links])
 
     class Meta:
         model = Lesson
@@ -26,6 +28,7 @@ class LessonSerializer(serializers.ModelSerializer):
 class CourseSerializer(serializers.ModelSerializer):
     lessons_count = serializers.SerializerMethodField()
     lessons = LessonSerializer(many=True, read_only=True)
+    # description = serializers.CharField(validators=[validate_no_external_links])
 
     class Meta:
         model = Course
