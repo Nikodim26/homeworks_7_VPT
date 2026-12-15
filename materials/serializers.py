@@ -15,12 +15,12 @@ class LessonSerializer(serializers.ModelSerializer):
         request = self.context.get("request")
         user = getattr(request, "user", None)
         if not user or not user.is_authenticated:
-            return None
+            return "видео доступно при покупке"
         if user.is_superuser or Payment.objects.filter(
             Q(user=user) & (Q(paid_lesson=obj) | Q(paid_course=obj.course))
         ).exists():
             return obj.video_link
-        return None
+        return "Видео доступно при покупке"
 
 
 class CourseSerializer(serializers.ModelSerializer):
