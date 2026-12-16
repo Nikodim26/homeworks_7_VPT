@@ -3,6 +3,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.viewsets import ModelViewSet
 
 from materials.models import Course, Lesson, Subscription
+from materials.paginators import CoursesPaginator, LessonsPaginator
 from materials.permissions import IsSuperuser
 from materials.serializers import CourseSerializer, LessonSerializer, SubscriptionSerializer
 from django.db.models import Exists, OuterRef
@@ -12,6 +13,7 @@ class CoursesViewSet(ModelViewSet):
     queryset = Course.objects.all()
     serializer_class = CourseSerializer
     permission_classes = [IsAuthenticated]
+    pagination_class = CoursesPaginator
 
     def get_queryset(self):
         qs = Course.objects.annotate(
@@ -37,6 +39,7 @@ class LessonsViewSet(ModelViewSet):
     queryset = Lesson.objects.all()
     serializer_class = LessonSerializer
     permission_classes = [IsAuthenticated]
+    pagination_class = LessonsPaginator
 
     def get_queryset(self):
         qs = super().get_queryset()
