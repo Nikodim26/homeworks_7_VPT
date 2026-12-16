@@ -16,18 +16,14 @@ class CoursesViewSet(ModelViewSet):
     pagination_class = CoursesPaginator
 
     def get_queryset(self):
-        qs = Course.objects.annotate(
-            lessons_count=Count("lessons"),
+        return Course.objects.annotate(
             is_subscribed=Exists(
                 Subscription.objects.filter(
                     user=self.request.user,
                     course=OuterRef("pk"),
                 )
-            ),
-        )
-        if self.request.query_params.get("purchased"):
-            qs = qs.filter(payments__user=self.request.user).distinct()
-        return qs
+            )
+        ).order_by("id")
 
     def get_permissions(self):
         if self.action in ("create", "update", "partial_update", "destroy"):
@@ -61,10 +57,14 @@ class SubscriptionViewSet(ModelViewSet):
     queryset = Subscription.objects.all()
     serializer_class = SubscriptionSerializer
     permission_classes = [IsAuthenticated]
-    http_method_names = ["post", "delete", "get", "head", "options"]
-
-    def get_queryset(self):
-        return Subscription.objects.filter(user=self.request.user)
 
     def perform_create(self, serializer):
-        serializer.save(user=self.request.user)
+
+        existing = Subscription.objects.filter(
+            user=self.request.user,
+            course=serializer.validated_data["course"],
+        )
+        if existing.exists():
+            existing.delete()
+        else:
+            serializer.save(user=self.request.user)
