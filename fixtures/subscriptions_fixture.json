@@ -1,0 +1,30 @@
+[
+  {
+    "model": "materials.subscription",
+    "pk": 1,
+    "fields": {
+      "user": 2,
+      "course": 1,
+      "description": "Подписка на обновление курса"
+
+    }
+  },
+  {
+    "model": "materials.subscription",
+    "pk": 2,
+    "fields": {
+      "user": 3,
+      "course": 2,
+      "description": "Подписка на обновление курса"
+    }
+  },
+  {
+    "model": "materials.subscription",
+    "pk": 3,
+    "fields": {
+      "user": 4,
+      "course": 1,
+      "description": "Подписка на обновление курса"
+    }
+  }
+]
