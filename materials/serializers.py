@@ -48,8 +48,6 @@ class CourseSerializer(serializers.ModelSerializer):
         user = self.context.get("request").user if self.context.get("request") else None
         if not user or not user.is_authenticated:
             return False
-        if hasattr(obj, "is_subscribed"):
-            return obj.is_subscribed
         return Subscription.objects.filter(user=user, course=obj).exists()
 
 

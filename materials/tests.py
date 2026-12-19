@@ -1,51 +1,225 @@
-from django.contrib.auth import get_user_model
-
 from rest_framework import status
 from rest_framework.test import APITestCase
 
+from users.models import User
 from materials.models import Course, Lesson, Subscription
 
 
-User = get_user_model()
+class LessonListCreateTestCase(APITestCase):
+    """Список уроков и создание урока."""
 
-
-class MaterialsTestCase(APITestCase):
     def setUp(self):
-        self.user = User.objects.create(email="user@test.com")
-        self.admin = User.objects.create(email="admin@test.com", is_superuser=True)
-        self.course = Course.objects.create(name="Тестовый курс")
-        self.lesson = Lesson.objects.create(name="Тестовый урок", course=self.course)
+        self.user = User.objects.create(email="test@example.com")
+        self.superuser = User.objects.create(
+            email="admin@example.com", is_superuser=True
+        )
+        self.course = Course.objects.create(name="Курс")
+        self.lesson = Lesson.objects.create(name="Урок", course=self.course)
+
+    def test_list_authenticated(self):
+        """Авторизованный пользователь видит список уроков."""
         self.client.force_authenticate(user=self.user)
+        response = self.client.get("/materials/lessons/")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
 
-    def test_lesson_create_denied_for_regular_user(self):
-        """Обычный пользователь не может создать урок, суперпользователь может."""
-        data = {"name": "Новый урок", "course": self.course.pk}
+    def test_list_unauthenticated(self):
+        """Неавторизованный пользователь получает 401."""
+        response = self.client.get("/materials/lessons/")
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 
-        response = self.client.post("/materials/lessons/", data)
-        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
-        self.assertEqual(Lesson.objects.count(), 1)
-
-        self.client.force_authenticate(user=self.admin)
-        response = self.client.post("/materials/lessons/", data)
+    def test_create_by_superuser(self):
+        """Суперпользователь может создать урок."""
+        self.client.force_authenticate(user=self.superuser)
+        response = self.client.post(
+            "/materials/lessons/",
+            {"name": "Новый урок", "course": self.course.id},
+        )
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         self.assertEqual(Lesson.objects.count(), 2)
 
-    def test_subscription_create_and_delete(self):
-        """Подписка создаётся, повторная — отписывает."""
-        response = self.client.post("/materials/subscriptions/", {"course": self.course.pk})
+    def test_create_by_regular_user(self):
+        """Обычный пользователь не может создать урок."""
+        self.client.force_authenticate(user=self.user)
+        response = self.client.post(
+            "/materials/lessons/",
+            {"name": "Чужой урок", "course": self.course.id},
+        )
+        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+        self.assertEqual(Lesson.objects.count(), 1)
+
+
+class LessonRetrieveTestCase(APITestCase):
+    """Просмотр одного урока."""
+
+    def setUp(self):
+        self.user = User.objects.create(email="test@example.com")
+        self.course = Course.objects.create(name="Курс")
+        self.lesson = Lesson.objects.create(name="Урок", course=self.course)
+
+    def test_retrieve_by_authenticated(self):
+        """Авторизованный пользователь видит урок."""
+        self.client.force_authenticate(user=self.user)
+        response = self.client.get(f"/materials/lessons/{self.lesson.pk}/")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.json()["name"], "Урок")
+
+    def test_retrieve_unauthenticated(self):
+        """Неавторизованный пользователь получает 401."""
+        response = self.client.get(f"/materials/lessons/{self.lesson.pk}/")
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+
+
+class LessonUpdateTestCase(APITestCase):
+    """Изменение урока."""
+
+    def setUp(self):
+        self.user = User.objects.create(email="test@example.com")
+        self.superuser = User.objects.create(
+            email="admin@example.com", is_superuser=True
+        )
+        self.course = Course.objects.create(name="Курс")
+        self.lesson = Lesson.objects.create(name="Урок", course=self.course)
+
+    def test_update_by_superuser(self):
+        """Суперпользователь может изменить урок."""
+        self.client.force_authenticate(user=self.superuser)
+        response = self.client.patch(
+            f"/materials/lessons/{self.lesson.pk}/",
+            {"name": "Обновлённый урок"},
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.lesson.refresh_from_db()
+        self.assertEqual(self.lesson.name, "Обновлённый урок")
+
+    def test_update_by_regular_user(self):
+        """Обычный пользователь не может изменить урок."""
+        self.client.force_authenticate(user=self.user)
+        response = self.client.patch(
+            f"/materials/lessons/{self.lesson.pk}/",
+            {"name": "Взлом"},
+        )
+        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+        self.lesson.refresh_from_db()
+        self.assertEqual(self.lesson.name, "Урок")
+
+
+class LessonDeleteTestCase(APITestCase):
+    """Удаление урока."""
+
+    def setUp(self):
+        self.user = User.objects.create(email="test@example.com")
+        self.superuser = User.objects.create(
+            email="admin@example.com", is_superuser=True
+        )
+        self.course = Course.objects.create(name="Курс")
+        self.lesson = Lesson.objects.create(name="Урок", course=self.course)
+
+    def test_delete_by_superuser(self):
+        """Суперпользователь может удалить урок."""
+        self.client.force_authenticate(user=self.superuser)
+        response = self.client.delete(f"/materials/lessons/{self.lesson.pk}/")
+        self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
+        self.assertEqual(Lesson.objects.count(), 0)
+
+    def test_delete_by_regular_user(self):
+        """Обычный пользователь не может удалить урок."""
+        self.client.force_authenticate(user=self.user)
+        response = self.client.delete(f"/materials/lessons/{self.lesson.pk}/")
+        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+        self.assertEqual(Lesson.objects.count(), 1)
+
+
+class CourseListTestCase(APITestCase):
+    """Список курсов с флагом подписки."""
+
+    def setUp(self):
+        self.user = User.objects.create(email="test@example.com")
+        self.course = Course.objects.create(name="Курс")
+
+    def test_list_authenticated(self):
+        """Авторизованный пользователь видит список курсов с is_subscribed."""
+        self.client.force_authenticate(user=self.user)
+        response = self.client.get("/materials/courses/")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.json()["results"][0]["is_subscribed"], False)
+
+    def test_list_unauthenticated(self):
+        """Неавторизованный пользователь получает 401."""
+        response = self.client.get("/materials/courses/")
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+
+
+class SubscriptionCreateTestCase(APITestCase):
+    """Подписка на курс."""
+
+    def setUp(self):
+        self.user = User.objects.create(email="test@example.com")
+        self.course = Course.objects.create(name="Курс")
+        self.client.force_authenticate(user=self.user)
+
+    def test_subscribe_unauthenticated(self):
+        """Неавторизованный пользователь не может подписаться."""
+        self.client.force_authenticate(user=None)
+        response = self.client.put(
+            "/materials/subscriptions/", {"course_id": self.course.id}
+        )
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+        self.assertEqual(Subscription.objects.count(), 0)
+
+    def test_subscribe_nonexistent_course(self):
+        """Подписка на несуществующий курс возвращает 404."""
+        response = self.client.put(
+            "/materials/subscriptions/", {"course_id": 99999}
+        )
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+        self.assertEqual(Subscription.objects.count(), 0)
+
+    def test_subscribe_creates_subscription(self):
+        """Подписка на существующий курс создаёт запись в БД."""
+        response = self.client.put(
+            "/materials/subscriptions/", {"course_id": self.course.id}
+        )
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
-        self.assertTrue(Subscription.objects.filter(user=self.user, course=self.course).exists())
+        self.assertEqual(response.json(), {"message": "подписка добавлена"})
+        self.assertEqual(Subscription.objects.count(), 1)
+        self.assertTrue(
+            Subscription.objects.filter(user=self.user, course=self.course).exists()
+        )
 
-        response = self.client.post("/materials/subscriptions/", {"course": self.course.pk})
-        self.assertFalse(Subscription.objects.filter(user=self.user, course=self.course).exists())
 
-    def test_is_subscribed_flag(self):
-        """Флаг is_subscribed в списке курсов отражает подписку."""
-        response = self.client.get("/materials/courses/")
-        course_data = next(item for item in response.data["results"] if item["id"] == self.course.pk)
-        self.assertFalse(course_data["is_subscribed"])
+class SubscriptionDeleteTestCase(APITestCase):
+    """Отписка от курса."""
 
-        Subscription.objects.create(user=self.user, course=self.course)
-        response = self.client.get("/materials/courses/")
-        course_data = next(item for item in response.data["results"] if item["id"] == self.course.pk)
-        self.assertTrue(course_data["is_subscribed"])
+    def setUp(self):
+        self.user = User.objects.create(email="test@example.com")
+        self.course = Course.objects.create(name="Курс")
+        self.subscription = Subscription.objects.create(
+            user=self.user, course=self.course
+        )
+        self.client.force_authenticate(user=self.user)
+
+    def test_unsubscribe_unauthenticated(self):
+        """Неавторизованный пользователь не может отписаться."""
+        self.client.force_authenticate(user=None)
+        response = self.client.put(
+            "/materials/subscriptions/", {"course_id": self.course.id}
+        )
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+        self.assertEqual(Subscription.objects.count(), 1)
+
+    def test_unsubscribe_nonexistent_course(self):
+        """Отписка от несуществующего курса возвращает 404."""
+        response = self.client.put(
+            "/materials/subscriptions/", {"course_id": 99999}
+        )
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+        self.assertEqual(Subscription.objects.count(), 1)
+
+    def test_unsubscribe_deletes_subscription(self):
+        """Отписка от существующего курса удаляет запись из БД."""
+        response = self.client.put(
+            "/materials/subscriptions/", {"course_id": self.course.id}
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.json(), {"message": "подписка удалена"})
+        self.assertEqual(Subscription.objects.count(), 0)

@@ -1,11 +1,14 @@
-from django.db.models import Q, Count
+from django.db.models import Q
+from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+from rest_framework.views import APIView
 from rest_framework.viewsets import ModelViewSet
 
 from materials.models import Course, Lesson, Subscription
 from materials.paginators import CoursesPaginator, LessonsPaginator
 from materials.permissions import IsSuperuser
-from materials.serializers import CourseSerializer, LessonSerializer, SubscriptionSerializer
+from materials.serializers import CourseSerializer, LessonSerializer
 from django.db.models import Exists, OuterRef
 
 
@@ -53,18 +56,25 @@ class LessonsViewSet(ModelViewSet):
             return [IsSuperuser()]
         return super().get_permissions()
 
-class SubscriptionViewSet(ModelViewSet):
-    queryset = Subscription.objects.all()
-    serializer_class = SubscriptionSerializer
-    permission_classes = [IsAuthenticated]
 
-    def perform_create(self, serializer):
+class SubscriptionToggleView(APIView):
+    def put(self, request):
+        course_id = request.data.get("course_id")
+        if not course_id:
+            return Response(
+                {"course_id": ["Обязательное поле"]},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        if not Course.objects.filter(pk=course_id).exists():
+            return Response(
+                {"course_id": ["Курс не найден"]},
+                status=status.HTTP_404_NOT_FOUND,
+            )
 
-        existing = Subscription.objects.filter(
-            user=self.request.user,
-            course=serializer.validated_data["course"],
+        subscription, created = Subscription.objects.get_or_create(
+            user=request.user, course_id=course_id
         )
-        if existing.exists():
-            existing.delete()
-        else:
-            serializer.save(user=self.request.user)
+        if not created:
+            subscription.delete()
+            return Response({"message": "подписка удалена"})
+        return Response({"message": "подписка добавлена"}, status=status.HTTP_201_CREATED)
