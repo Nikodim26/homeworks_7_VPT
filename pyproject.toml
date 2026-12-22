@@ -14,7 +14,8 @@ dependencies = [
     "djangorestframework-simplejwt (>=5.5.1,<6.0.0)",
     "rest-framework-simplejwt (>=0.0.2,<0.0.3)",
     "pillow (>=13.0.0,<14.0.0)",
-    "coverage (>=7.18.0,<8.0.0)"
+    "coverage (>=7.18.0,<8.0.0)",
+    "drf-yasg (>=1.21.18,<2.0.0)"
 ]
 
 
