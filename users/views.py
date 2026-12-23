@@ -1,10 +1,11 @@
+from django.db import transaction
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.viewsets import ModelViewSet
 
 from users.models import Payment, User
 from users.premissions import CanRegisterOrAdmin, IsAdminUserOnly
 from users.serializers import UserSerializer, PaymentSerializer
-from users.services import create_stripe_price, create_stripe_session
+from users.services import create_stripe_price, create_stripe_session, create_stripe_product
 
 
 class UsersViewSet(ModelViewSet):
@@ -41,9 +42,14 @@ class PaymentsViewSet(ModelViewSet):
 
     def perform_create(self, serializer):
 
-        payment = serializer.save(user=self.request.user)
-        price = create_stripe_price(payment.amount)
-        session_id, payment_link = create_stripe_session(price)
-        payment.session_id = session_id
-        payment.link = payment_link
-        payment.save()
+        with transaction.atomic():
+            payment = serializer.save(user=self.request.user)
+
+            target = payment.paid_lesson or payment.paid_course
+            product = create_stripe_product(str(target) if target else "Платеж по счету")
+            price = create_stripe_price(payment.amount, product.id)
+            session_id, payment_link = create_stripe_session(price)
+
+            payment.session_id = session_id
+            payment.link = payment_link
+            payment.save()

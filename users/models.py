@@ -27,7 +27,7 @@ class User(AbstractUser):
 
 class Payment(models.Model):
 
-    PAYMENT_METHODS = [('наличные', 'Наличные'), ('перевод на счет', 'Перевод на счет'), ]
+    PAYMENT_METHODS = [('наличные', 'Наличные'), ('перевод на счет', 'Перевод на счет'), ('stripe', 'Оплата через Stripe')]
 
     user = models.ForeignKey(User, on_delete=models.CASCADE, verbose_name='покупатель', related_name='payments', )
     payment_date = models.DateTimeField(auto_now_add=True, verbose_name='дата оплаты', )

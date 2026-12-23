@@ -4,11 +4,18 @@ from users.models import Payment, User
 
 
 class PaymentSerializer(serializers.ModelSerializer):
-
     class Meta:
         model = Payment
         fields = "__all__"
-        read_only_fields = ('user',)
+        read_only_fields = ('user', 'session_id', 'link', 'payment_date')
+
+    def validate(self, attrs):
+        if not attrs.get('paid_course') and not attrs.get('paid_lesson'):
+            raise serializers.ValidationError(
+                'Укажите оплачиваемый курс или урок.'
+            )
+        return attrs
+
 
 
 class UserSerializer(serializers.ModelSerializer):
