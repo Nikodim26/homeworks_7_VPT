@@ -39,6 +39,21 @@ class Payment(models.Model):
     payment_method = models.CharField(max_length=50, choices=PAYMENT_METHODS, default='перевод на счет',
                                       verbose_name='способ оплаты', )
 
+    session_id = models.CharField(
+        max_length=255,
+        blank=True,
+        null=True,
+        verbose_name="Id сессии",
+        help_text="Укажите Id сессии",
+    )
+    link = models.URLField(
+        max_length=1000,
+        blank=True,
+        null=True,
+        verbose_name="Ссылка на оплату",
+        help_text="Укажите ссылку на оплату",
+    )
+
     def __str__(self):
         return f'{self.user}: {self.paid_course or self.paid_lesson} — {self.amount}'
 
