@@ -8,7 +8,9 @@
         "paid_course": 1,
         "paid_lesson": 1,
         "amount": "1200.00",
-        "payment_method": "перевод на счет"
+        "payment_method": "перевод на счет",
+        "session_id": null,
+        "link": null
     }
 },
 {
@@ -20,7 +22,9 @@
         "paid_course": 1,
         "paid_lesson": 2,
         "amount": "1500.00",
-        "payment_method": "наличные"
+        "payment_method": "наличные",
+        "session_id": null,
+        "link": null
     }
 },
 {
@@ -32,7 +36,9 @@
         "paid_course": 1,
         "paid_lesson": 3,
         "amount": "1400.00",
-        "payment_method": "перевод на счет"
+        "payment_method": "перевод на счет",
+        "session_id": null,
+        "link": null
     }
 },
 {
@@ -44,7 +50,9 @@
         "paid_course": 2,
         "paid_lesson": 4,
         "amount": "1199.99",
-        "payment_method": "наличные"
+        "payment_method": "наличные",
+        "session_id": null,
+        "link": null
     }
 },
 {
@@ -56,7 +64,9 @@
         "paid_course": 2,
         "paid_lesson": 5,
         "amount": "1500.00",
-        "payment_method": "перевод на счет"
+        "payment_method": "перевод на счет",
+        "session_id": null,
+        "link": null
     }
 },
 {
@@ -68,7 +78,9 @@
         "paid_course": 2,
         "paid_lesson": 6,
         "amount": "1600.00",
-        "payment_method": "наличные"
+        "payment_method": "наличные",
+        "session_id": null,
+        "link": null
     }
 },
 {
@@ -80,7 +92,9 @@
         "paid_course": 3,
         "paid_lesson": 7,
         "amount": "1700.00",
-        "payment_method": "наличные"
+        "payment_method": "наличные",
+        "session_id": null,
+        "link": null
     }
 },
 {
@@ -92,7 +106,9 @@
         "paid_course": 3,
         "paid_lesson": 8,
         "amount": "1800.00",
-        "payment_method": "перевод на счет"
+        "payment_method": "перевод на счет",
+        "session_id": null,
+        "link": null
     }
 },
 {
@@ -104,7 +120,9 @@
         "paid_course": 3,
         "paid_lesson": 9,
         "amount": "1800.00",
-        "payment_method": "наличные"
+        "payment_method": "наличные",
+        "session_id": null,
+        "link": null
     }
 },
 {
@@ -116,7 +134,9 @@
         "paid_course": 4,
         "paid_lesson": 10,
         "amount": "1500.00",
-        "payment_method": "перевод на счет"
+        "payment_method": "перевод на счет",
+        "session_id": null,
+        "link": null
     }
 },
 {
@@ -128,7 +148,9 @@
         "paid_course": 4,
         "paid_lesson": 11,
         "amount": "1700.00",
-        "payment_method": "наличные"
+        "payment_method": "наличные",
+        "session_id": null,
+        "link": null
     }
 },
 {
@@ -140,7 +162,79 @@
         "paid_course": 4,
         "paid_lesson": 12,
         "amount": "1800.00",
-        "payment_method": "перевод на счет"
+        "payment_method": "перевод на счет",
+        "session_id": null,
+        "link": null
+    }
+},
+{
+    "model": "users.payment",
+    "pk": 15,
+    "fields": {
+        "user": 2,
+        "payment_date": "2026-12-23T11:19:42.508Z",
+        "paid_course": 4,
+        "paid_lesson": 12,
+        "amount": "1500.00",
+        "payment_method": "наличные",
+        "session_id": null,
+        "link": null
+    }
+},
+{
+    "model": "users.payment",
+    "pk": 16,
+    "fields": {
+        "user": 2,
+        "payment_date": "2026-12-23T11:22:05.657Z",
+        "paid_course": 4,
+        "paid_lesson": 12,
+        "amount": "1500.00",
+        "payment_method": "наличные",
+        "session_id": null,
+        "link": null
+    }
+},
+{
+    "model": "users.payment",
+    "pk": 17,
+    "fields": {
+        "user": 2,
+        "payment_date": "2026-12-23T11:22:46.593Z",
+        "paid_course": 4,
+        "paid_lesson": 12,
+        "amount": "1500.00",
+        "payment_method": "наличные",
+        "session_id": null,
+        "link": null
+    }
+},
+{
+    "model": "users.payment",
+    "pk": 18,
+    "fields": {
+        "user": 2,
+        "payment_date": "2026-12-23T11:24:33.543Z",
+        "paid_course": 4,
+        "paid_lesson": 12,
+        "amount": "1500.00",
+        "payment_method": "наличные",
+        "session_id": null,
+        "link": null
+    }
+},
+{
+    "model": "users.payment",
+    "pk": 23,
+    "fields": {
+        "user": 2,
+        "payment_date": "2026-12-23T12:16:34.557Z",
+        "paid_course": 4,
+        "paid_lesson": 12,
+        "amount": "1500.00",
+        "payment_method": "stripe",
+        "session_id": "cs_test_a0W8b2EMNWcsp6qBHuDNjLrB3cbxUdiUNEln7YabsX9424d0YBXKXpTWxz",
+        "link": "https://checkout.stripe.com/g/pay/cs_test_a0W8b2EMNWcsp6qBHuDNjLrB3cbxUdiUNEln7YabsX9424d0YBXKXpTWxz#fidnandhYHdWcXxpYCc%2FJ2FgY2RwaXEnKSdicyc%2FNiknZHVsTmB8Jz8ndW5acWB2cVowNFB1T2ZKN0t%2FZ3BfTjZjRnJ8Qk12SjVVNlI2NlRVRH90RmlyPGBvTEpUR0JOaFIwY0pmf2cwNXZNYGJ8SEBkbGNoR1FCfERsV1BGNWBSMnNydE5cf0dIcTU1ME9gSjdfb1cnKSdjd2poVmB3c2B3Jz9xd3BgKSdnZGZuYndqcGthRmppancnPycmY2NjY2NjJyknaWR8anBxUXx1YCc%2FJ3Zsa2JpYFpscWBoJ3gl"
     }
 }
 ]

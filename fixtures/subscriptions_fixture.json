@@ -1,30 +1,38 @@
 [
-  {
-    "model": "materials.subscription",
+{
+    "model": "materials.course",
     "pk": 1,
     "fields": {
-      "user": 2,
-      "course": 1,
-      "description": "Подписка на обновление курса"
-
+        "name": "Python с нуля",
+        "image": "",
+        "description": "Базовый курс по языку Python: синтаксис, типы данных, функции и первые проекты."
     }
-  },
-  {
-    "model": "materials.subscription",
+},
+{
+    "model": "materials.course",
     "pk": 2,
     "fields": {
-      "user": 3,
-      "course": 2,
-      "description": "Подписка на обновление курса"
+        "name": "Django для начинающих",
+        "image": "",
+        "description": "Учимся создавать веб-приложения на Django: модели, представления, шаблоны и админка."
     }
-  },
-  {
-    "model": "materials.subscription",
+},
+{
+    "model": "materials.course",
     "pk": 3,
     "fields": {
-      "user": 4,
-      "course": 1,
-      "description": "Подписка на обновление курса"
+        "name": "REST API на Django REST Framework",
+        "image": "",
+        "description": "Проектирование и разработка REST API: сериализаторы, вьюсеты, роутеры и аутентификация."
     }
-  }
+},
+{
+    "model": "materials.course",
+    "pk": 4,
+    "fields": {
+        "name": "Продвинутый Django и оптимизация API",
+        "image": "",
+        "description": "Кэширование, асинхронность, оптимизация запросов, тестирование и деплой Django‑приложений."
+    }
+}
 ]

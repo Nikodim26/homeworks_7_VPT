@@ -1,134 +1,134 @@
 [
-    {
-        "model": "materials.lesson",
-        "pk": 1,
-        "fields": {
-            "name": "Знакомство с Python",
-            "image": "",
-            "description": "Установка интерпретатора, первый скрипт, переменные и вывод в консоль.",
-            "video_link": "https://www.youtube.com/watch?v=k60Vr7ZUPJE",
-            "course": 1
-        }
-    },
-    {
-        "model": "materials.lesson",
-        "pk": 2,
-        "fields": {
-            "name": "Типы данных и условия",
-            "image": "",
-            "description": "Числа, строки, списки и ветвление: как программа принимает решения.",
-            "video_link": "https://www.youtube.com/watch?v=9Os0o3wzFJI",
-            "course": 1
-        }
-    },
-    {
-        "model": "materials.lesson",
-        "pk": 3,
-        "fields": {
-            "name": "Функции и циклы",
-            "image": "",
-            "description": "Объявление функций, аргументы, возврат значений, циклы for и while.",
-            "video_link": "https://www.youtube.com/watch?v=W5VSVoTOOFM",
-            "course": 1
-        }
-    },
-    {
-        "model": "materials.lesson",
-        "pk": 4,
-        "fields": {
-            "name": "Создание проекта Django",
-            "image": "",
-            "description": "Установка Django, структура проекта, первые миграции и запуск dev-сервера.",
-            "video_link": "https://www.youtube.com/watch?v=qD68ORZSYVo",
-            "course": 2
-        }
-    },
-    {
-        "model": "materials.lesson",
-        "pk": 5,
-        "fields": {
-            "name": "Модели и база данных",
-            "image": "",
-            "description": "ORM Django: создание моделей, поля, связи и работа с миграциями.",
-            "video_link": "https://www.youtube.com/watch?v=dDJro_m6z-g",
-            "course": 2
-        }
-    },
-    {
-        "model": "materials.lesson",
-        "pk": 6,
-        "fields": {
-            "name": "Админка и представления",
-            "image": "",
-            "description": "Регистрация моделей в админке, представления и маршруты (URLconf).",
-            "video_link": "https://www.youtube.com/watch?v=59bMh5bQZMA",
-            "course": 2
-        }
-    },
-    {
-        "model": "materials.lesson",
-        "pk": 7,
-        "fields": {
-            "name": "Сериализаторы",
-            "image": "",
-            "description": "Что такое сериализация, сериализаторы DRF и валидация входных данных.",
-            "video_link": "https://www.youtube.com/watch?v=u5-2kK07n1c",
-            "course": 3
-        }
-    },
-    {
-        "model": "materials.lesson",
-        "pk": 8,
-        "fields": {
-            "name": "Вьюсеты и роутеры",
-            "image": "",
-            "description": "ViewSet, ModelViewSet и Router: как быстро получить готовый CRUD-эндпоинт.",
-            "video_link": "https://www.youtube.com/watch?v=6gHpYBNfUfk",
-            "course": 3
-        }
-    },
-    {
-        "model": "materials.lesson",
-        "pk": 9,
-        "fields": {
-            "name": "Аутентификация и JWT",
-            "image": "",
-            "description": "Simple JWT: выдача и обновление токенов, защита эндпоинтов.",
-            "video_link": "https://www.youtube.com/watch?v=h_F3I94nM74",
-            "course": 3
-        }
-    },
-    {
-        "model": "materials.lesson",
-        "pk": 10,
-        "fields": {
-            "name": "Оптимизация запросов и работа с БД",
-            "image": "",
-            "description": "select_related, prefetch_related, индексы, анализ запросов через Django Debug Toolbar, снижение N+1.",
-            "video_link": "https://www.youtube.com/watch?v=zX8-x3-z3yA",
-            "course": 4
-        }
-    },
-    {
-        "model": "materials.lesson",
-        "pk": 11,
-        "fields": {
-            "name": "Кэширование и фоновые задачи",
-            "image": "",
-            "description": "Django cache backend, кэширование представлений, Celery, базовые задачи и очереди.",
-            "video_link": "https://www.youtube.com/watch?v=sR25z1v5Z7o",
-            "course": 4
-        }
-    },
-    {
-        "model": "materials.lesson",
-        "pk": 12,
-        "fields": {
-            "name": "Тестирование, CI/CD и деплой",
-            "image": "",
-            "description": "pytest, тесты для API, настройка GitHub Actions, деплой на сервер, мониторинг и логирование.",
-            "video_link": "https://www.youtube.com/watch?v=a9hN-p1eJ9c",
-            "course": 4
-        }
+{
+    "model": "materials.lesson",
+    "pk": 1,
+    "fields": {
+        "name": "Знакомство с Python",
+        "image": "",
+        "description": "Установка интерпретатора, первый скрипт, переменные и вывод в консоль.",
+        "video_link": "https://www.youtube.com/watch?v=k60Vr7ZUPJE",
+        "course": 1
     }
+},
+{
+    "model": "materials.lesson",
+    "pk": 2,
+    "fields": {
+        "name": "Типы данных и условия",
+        "image": "",
+        "description": "Числа, строки, списки и ветвление: как программа принимает решения.",
+        "video_link": "https://www.youtube.com/watch?v=9Os0o3wzFJI",
+        "course": 1
+    }
+},
+{
+    "model": "materials.lesson",
+    "pk": 3,
+    "fields": {
+        "name": "Функции и циклы",
+        "image": "",
+        "description": "Объявление функций, аргументы, возврат значений, циклы for и while.",
+        "video_link": "https://www.youtube.com/watch?v=W5VSVoTOOFM",
+        "course": 1
+    }
+},
+{
+    "model": "materials.lesson",
+    "pk": 4,
+    "fields": {
+        "name": "Создание проекта Django",
+        "image": "",
+        "description": "Установка Django, структура проекта, первые миграции и запуск dev-сервера.",
+        "video_link": "https://www.youtube.com/watch?v=qD68ORZSYVo",
+        "course": 2
+    }
+},
+{
+    "model": "materials.lesson",
+    "pk": 5,
+    "fields": {
+        "name": "Модели и база данных",
+        "image": "",
+        "description": "ORM Django: создание моделей, поля, связи и работа с миграциями.",
+        "video_link": "https://www.youtube.com/watch?v=dDJro_m6z-g",
+        "course": 2
+    }
+},
+{
+    "model": "materials.lesson",
+    "pk": 6,
+    "fields": {
+        "name": "Админка и представления",
+        "image": "",
+        "description": "Регистрация моделей в админке, представления и маршруты (URLconf).",
+        "video_link": "https://www.youtube.com/watch?v=59bMh5bQZMA",
+        "course": 2
+    }
+},
+{
+    "model": "materials.lesson",
+    "pk": 7,
+    "fields": {
+        "name": "Сериализаторы",
+        "image": "",
+        "description": "Что такое сериализация, сериализаторы DRF и валидация входных данных.",
+        "video_link": "https://www.youtube.com/watch?v=u5-2kK07n1c",
+        "course": 3
+    }
+},
+{
+    "model": "materials.lesson",
+    "pk": 8,
+    "fields": {
+        "name": "Вьюсеты и роутеры",
+        "image": "",
+        "description": "ViewSet, ModelViewSet и Router: как быстро получить готовый CRUD-эндпоинт.",
+        "video_link": "https://www.youtube.com/watch?v=6gHpYBNfUfk",
+        "course": 3
+    }
+},
+{
+    "model": "materials.lesson",
+    "pk": 9,
+    "fields": {
+        "name": "Аутентификация и JWT",
+        "image": "",
+        "description": "Simple JWT: выдача и обновление токенов, защита эндпоинтов.",
+        "video_link": "https://www.youtube.com/watch?v=h_F3I94nM74",
+        "course": 3
+    }
+},
+{
+    "model": "materials.lesson",
+    "pk": 10,
+    "fields": {
+        "name": "Оптимизация запросов и работа с БД",
+        "image": "",
+        "description": "select_related, prefetch_related, индексы, анализ запросов через Django Debug Toolbar, снижение N+1.",
+        "video_link": "https://www.youtube.com/watch?v=zX8-x3-z3yA",
+        "course": 4
+    }
+},
+{
+    "model": "materials.lesson",
+    "pk": 11,
+    "fields": {
+        "name": "Кэширование и фоновые задачи",
+        "image": "",
+        "description": "Django cache backend, кэширование представлений, Celery, базовые задачи и очереди.",
+        "video_link": "https://www.youtube.com/watch?v=sR25z1v5Z7o",
+        "course": 4
+    }
+},
+{
+    "model": "materials.lesson",
+    "pk": 12,
+    "fields": {
+        "name": "Тестирование, CI/CD и деплой",
+        "image": "",
+        "description": "pytest, тесты для API, настройка GitHub Actions, деплой на сервер, мониторинг и логирование.",
+        "video_link": "https://www.youtube.com/watch?v=a9hN-p1eJ9c",
+        "course": 4
+    }
+}
 ]
