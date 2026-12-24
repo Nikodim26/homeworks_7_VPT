@@ -110,11 +110,12 @@ AUTH_USER_MODEL = 'users.User'
 
 
 CELERY_BEAT_SCHEDULE = {
-    'task-name': {
-        'task': 'myapp.tasks.my_task',
-        'schedule': timedelta(minutes=10),
+    "ping-every-minute": {
+        "task": "users.tasks.ping_task",
+        'schedule': timedelta(seconds=10),
     },
 }
+
 
 CELERY_BROKER_URL = "redis://127.0.0.1:6379/0"
 CELERY_RESULT_BACKEND = "redis://127.0.0.1:6379/0"
