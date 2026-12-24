@@ -22,7 +22,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework_simplejwt',
-    'django_celery_beat'
+    'django_celery_beat',
     'rest_framework',
     'drf_yasg',
     'users',
@@ -108,12 +108,17 @@ MEDIA_ROOT = BASE_DIR / "media/"
 
 AUTH_USER_MODEL = 'users.User'
 
+
 CELERY_BEAT_SCHEDULE = {
     'task-name': {
         'task': 'myapp.tasks.my_task',
         'schedule': timedelta(minutes=10),
     },
 }
+
+CELERY_BROKER_URL = "redis://127.0.0.1:6379/0"
+CELERY_RESULT_BACKEND = "redis://127.0.0.1:6379/0"
+
 
 EMAIL_BACKEND = os.environ.get('EMAIL_BACKEND')
 
