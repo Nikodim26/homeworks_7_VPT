@@ -11,6 +11,8 @@ from materials.permissions import IsSuperuser
 from materials.serializers import CourseSerializer, LessonSerializer
 from django.db.models import Exists, OuterRef
 
+from users.tasks import sending_an_email
+
 
 class CoursesViewSet(ModelViewSet):
     queryset = Course.objects.all()
@@ -58,8 +60,10 @@ class LessonsViewSet(ModelViewSet):
 
 
 class SubscriptionToggleView(APIView):
+
     def put(self, request):
         course_id = request.data.get("course_id")
+
         if not course_id:
             return Response(
                 {"course_id": ["Обязательное поле"]},
@@ -74,7 +78,13 @@ class SubscriptionToggleView(APIView):
         subscription, created = Subscription.objects.get_or_create(
             user=request.user, course_id=course_id
         )
+
+        course = Course.objects.get(pk=course_id)
+
         if not created:
             subscription.delete()
+            sending_an_email.delay(request.user.email,f'Удалена подписка на курс "{course.name}"')
             return Response({"message": "подписка удалена"})
-        return Response({"message": "подписка добавлена"}, status=status.HTTP_201_CREATED)
+
+        sending_an_email.delay(request.user.email,f'Добавлена подписка на курс "{course.name}"')
+        return Response({"message": "подписка добавлена" }, status=status.HTTP_201_CREATED)
