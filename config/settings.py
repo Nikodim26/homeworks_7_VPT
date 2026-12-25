@@ -109,12 +109,12 @@ MEDIA_ROOT = BASE_DIR / "media/"
 AUTH_USER_MODEL = 'users.User'
 
 
-CELERY_BEAT_SCHEDULE = {
-    "ping-every-minute": {
-        "task": "users.tasks.ping_task",
-        'schedule': timedelta(seconds=10),
-    },
-}
+# CELERY_BEAT_SCHEDULE = {
+#     "ping-every-minute": {
+#         "task": "users.tasks.ping_task",
+#         'schedule': timedelta(seconds=10),
+#     },
+# }
 
 
 CELERY_BROKER_URL = os.environ.get('CELERY_BROKER_URL')
