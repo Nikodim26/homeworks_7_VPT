@@ -112,7 +112,7 @@ AUTH_USER_MODEL = 'users.User'
 CELERY_BEAT_SCHEDULE = {
     "ping-every-minute": {
         "task": "users.tasks.block_inactive_users",
-        'schedule': timedelta(seconds=10),
+        'schedule': timedelta(days=1),
     },
 }
 
